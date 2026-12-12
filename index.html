@@ -119,7 +119,9 @@
     {name:"Peanut", desc:"بطاقة Visa افتراضية مجانية على محفظة USDC ذاتية الحفظ.", img:"cards/peanut.jpg", page:"peanut/",
      codes:[{label:"كود الدعوة", code:"klai"}], link:"https://peanut.me/invite?code=klai&utm_source=app&utm_medium=referral&utm_campaign=referral&utm_content=invite_modal"},
     {name:"Zypto", desc:"بطاقة Visa قابلة للشحن من محفظتك أو من KuCoin Pay أو نقدًا عبر MoneyGram.", img:"cards/zypto.jpg", page:"zypto/",
-     codes:[], link:"https://ref.zypto.com/Lo1K2Mn5gVb"}
+     codes:[], link:"https://ref.zypto.com/Lo1K2Mn5gVb"},
+    {name:"Dukascopy Bank", desc:"حساب بنكي سويسري بـ 24 عملة مع بطاقات Visa وMastercard مسبقة الدفع.", img:"", page:"dukascopy/",
+     codes:[{label:"كود الدعوة", code:"VWV-WXV"}], link:"https://www.dukascopy.bank/swiss/open-mca-account/?ref=VWV-WXV&lang=fr"}
   ];
   const socials = [
     {name:"فيسبوك", handle:"Ebusiness4U.tn", url:"https://www.facebook.com/share/1Efrm2n9gi/", avatar:"logo.jpg"}
@@ -128,7 +130,7 @@
 
   document.getElementById("grid").innerHTML = offers.map(o => `
     <li class="tk">
-      <img class="face" src="${esc(o.img)}" alt="بطاقة ${esc(o.name)}" loading="lazy" width="936" height="592">
+      ${o.img ? `<img class="face" src="${esc(o.img)}" alt="بطاقة ${esc(o.name)}" loading="lazy" width="936" height="592">` : `<div class="face ph" dir="ltr">${esc(o.name)}</div>`}
       <div class="b">
         <div class="n" dir="ltr" style="text-align:right">${esc(o.name)}</div>
         <div class="d">${esc(o.desc)}</div>
