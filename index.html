@@ -7,11 +7,11 @@
 <meta name="description" content="بطاقات الكريبتو والبنوك الرقمية التي أستخدمها: قارن الرسوم والحدود والدول، واحصل على أكواد الإحالة.">
 <meta property="og:title" content="بطاقات الكريبتو | Ebusiness4U">
 <meta property="og:description" content="بطاقات الكريبتو والبنوك الرقمية: الرسوم والحدود وطرق الشحن، مع أكواد الإحالة.">
-<meta property="og:image" content="https://ebusiness4u-tn.github.io/avatar.png">
+<meta property="og:image" content="https://ebusiness4u-tn.github.io/logo.jpg">
 <meta property="og:url" content="https://ebusiness4u-tn.github.io/">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="avatar.png">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -122,8 +122,7 @@
      codes:[], link:"https://ref.zypto.com/Lo1K2Mn5gVb"}
   ];
   const socials = [
-    {name:"فيسبوك", handle:"Ebusiness4U.tn", url:"https://www.facebook.com/share/1Efrm2n9gi/"},
-    {name:"X", handle:"@KlaionX", url:"https://x.com/KlaionX", avatar:"avatar.png"}
+    {name:"فيسبوك", handle:"Ebusiness4U.tn", url:"https://www.facebook.com/share/1Efrm2n9gi/", avatar:"logo.jpg"}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -144,7 +143,7 @@
     </li>`).join("");
 
   document.getElementById("soc").innerHTML = socials.map(s =>
-    `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="KLAI" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="Ebusiness4U" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
 }
 </script>
 </body>
