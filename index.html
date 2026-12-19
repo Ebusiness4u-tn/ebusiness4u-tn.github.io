@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -105,9 +105,21 @@
     </ul>
   </section>
 
+  <section class="sec" id="need">
+    <h2>تصفّح حسب احتياجك</h2>
+    <div class="brg" id="browse"></div>
+  </section>
+
   <section class="sec" id="cards">
     <h2>بطاقات الكريبتو والبنوك الرقمية</h2>
+    <div class="filt" id="filt">
+      <div class="chipsel" role="group" aria-label="تصفية البطاقات">
+        <button type="button" data-f="free">بطاقة مجانية</button><button type="button" data-f="apple">Apple Pay</button><button type="button" data-f="google">Google Pay</button><button type="button" data-f="physical">بطاقة فعلية</button><button type="button" data-f="atm">سحب من الصراف</button><button type="button" data-f="cashback">استرداد نقدي</button><button type="button" data-f="self">حفظ ذاتي</button><button type="button" data-f="reward">مكافأة التسجيل</button>
+      </div>
+      <div class="fr"><label>الترتيب <select id="sort"><option value="">اختياراتي</option><option value="name">الاسم أ–ي</option><option value="new">الأحدث تحققًا</option></select></label><span class="fcount" id="fcount" aria-live="polite"></span></div>
+    </div>
     <ul class="grid" id="grid"></ul>
+    <p class="fempty" id="fempty" hidden>لا توجد بطاقة تطابق كل هذه الفلاتر. <button type="button" class="linkbtn" id="fclear">إزالة الفلاتر</button></p>
     <p class="src">تاريخ "تم التحقق" هو آخر مرة راجعتُ فيها رسوم البطاقة وحدودها ودولها من المصادر الرسمية.</p>
   </section>
 
@@ -165,24 +177,84 @@
 
   const fmt = d => new Intl.DateTimeFormat("ar-TN-u-nu-latn", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d + "T00:00:00Z"));
 
-  document.getElementById("grid").innerHTML = offers.map(o => `
-    <li class="tk" data-id="${esc(o.id)}">
-      ${o.img ? `<img class="face" src="${esc(o.img)}" alt="بطاقة ${esc(o.name)}" loading="lazy" width="936" height="592">` : `<div class="face ph" dir="ltr">${esc(o.name)}</div>`}
-      <div class="b">
-        ${o.best ? `<span class="best">${esc(o.best)}</span>` : ""}
-        <div class="n" dir="ltr" style="text-align:right">${esc(o.name)}</div>
-        <div class="d">${esc(o.desc)}</div>
-        <div class="st"></div>
-        ${o.codes.map(c => `
-        <div class="cr"><div class="t"><div class="lb">${esc(c.label)}</div><div class="code">${esc(c.code)}</div></div>
-          <button class="btn" data-code="${esc(c.code)}">نسخ</button></div>`).join("")}
-        <div class="acts">
-          <a class="btn" href="${esc(o.page)}">المزيد من المعلومات</a>
-          <a class="btn p" href="${esc(o.link)}" target="_blank" rel="noopener">سجّل الآن${o.reward ? `<span class="rwb" title="${esc(o.rwt)}"><svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg><span>${esc(o.reward)}</span></span>` : ""}</a>
+  const GIFT = `<svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg>`;
+  const STAT = {"redotpay": ["Visa · أكثر من 100 دولة", "10$", "البطاقة الافتراضية، مرة واحدة"], "plasma": ["Visa · أكثر من 150 دولة", "حتى 3%", "استرداد بعملة XPL حسب الخطة"], "wirex": ["Visa · ‏72 دولة", "حتى 8%", "استرداد حسب المستوى"], "okxmoney": ["Mastercard · أسواق مختارة", "0%", "رسوم صرف"], "kast": ["Visa · تحقّق من التطبيق", "1.5–3%", "استرداد حسب المستوى"], "bitget": ["Visa أو Mastercard · أوروبا والمملكة المتحدة + 22", "2–3%", "استرداد على الأصول"], "jupiter": ["Visa · تحقّق من التطبيق", "2%", "استرداد، حتى 100$ شهريًا"], "bybit": ["Visa · معظم الدول", "0$", "البطاقة الافتراضية"], "bybitmc": ["Mastercard · معظم الدول", "0$", "البطاقة الافتراضية"], "kolo": ["Visa · عالميًا عدا الدول الخاضعة للعقوبات", "1%", "استرداد بالبيتكوين"], "peanut": ["Visa · عالميًا عدا الدول المقيّدة", "0$", "رسوم البطاقة"], "zypto": ["Visa · افتراضية وفعلية", "0$", "البطاقة الافتراضية"], "cashi": ["Visa · أكثر من 100 دولة", "3-2-1%", "استرداد حسب الفئة"], "pionex": ["Visa · معظم الدول", "1%", "استرداد + 5% على الرصيد"], "etherfi": ["Visa · ‏91 دولة", "3%", "على أول 2,000$ شهريًا"], "okx": ["Mastercard أو Visa · أوروبا وأستراليا وسنغافورة وأمريكا والبرازيل", "0%", "رسوم البطاقة والصرف من OKX"], "dukascopy": ["بنك سويسري · معظم الدول", "IBAN", "حساب سويسري متعدد العملات"]};
+  document.getElementById("grid").innerHTML = offers.map(o => {
+    const s = STAT[o.id] || [];
+    return `
+    <li class="tk" data-id="${esc(o.id)}" data-link="${esc(o.link || "")}">
+      <a class="tl" href="${esc(o.page)}">
+        <div class="fw">
+          ${o.img ? `<img class="face" src="${esc(o.img)}" alt="${esc(o.name)} card" loading="lazy" width="936" height="592">`
+                  : `<div class="face ph">${esc(o.name)}</div>`}
+          ${o.reward ? `<span class="rwb" title="${esc(o.rwt)}">${GIFT}<span>${esc(o.reward)}</span></span>` : ""}
         </div>
-        ${o.checked ? `<div class="chk">تم التحقق: ${fmt(o.checked)}</div>` : ""}
-      </div>
-    </li>`).join("");
+        <div class="b">
+          ${o.best ? `<div class="best">${esc(o.best)}</div>` : ""}
+          <div class="n">${esc(o.name)}</div>
+          ${s[0] ? `<div class="sub">${esc(s[0])}</div>` : ""}
+          <div class="st"></div>
+          ${s[1] ? `<div class="kv"><b dir="${/[\u0600-\u06FF]/.test(s[1]) ? "rtl" : "ltr"}">${esc(s[1])}</b><span>${esc(s[2])}</span></div>` : ""}
+        </div>
+      </a>
+    </li>`; }).join("");
+
+  // directory: features, filters, sort, footer list
+  const FEAT = {
+    redotpay:"apple google physical atm", plasma:"free apple google physical atm cashback self", wirex:"free apple google physical atm cashback",
+    okxmoney:"physical cashback", kast:"free apple google physical atm cashback", bitget:"free apple google physical atm cashback",
+    jupiter:"free apple google physical atm cashback", bybit:"free apple google physical atm cashback", bybitmc:"free apple google physical atm cashback",
+    kolo:"free apple google atm cashback", peanut:"free apple google self", zypto:"free apple google physical", cashi:"free google cashback",
+    pionex:"free apple google physical atm cashback", etherfi:"free apple google physical atm cashback self", okx:"free apple google cashback",
+    dukascopy:"physical atm"
+  };
+  const order = offers.map(o => o.id);
+  const on = new Set();
+  const grid = document.getElementById("grid");
+  function applyFilters() {
+    const sort = document.getElementById("sort").value;
+    const tiles = [...grid.children];
+    tiles.sort((a, b) => {
+      const A = offers.find(o => o.id === a.dataset.id), B = offers.find(o => o.id === b.dataset.id);
+      if (sort === "name") return A.name.localeCompare(B.name, "en");
+      if (sort === "new") return (B.checked || "").localeCompare(A.checked || "") || order.indexOf(A.id) - order.indexOf(B.id);
+      return order.indexOf(A.id) - order.indexOf(B.id);
+    }).forEach(el => grid.appendChild(el));
+    let n = 0;
+    tiles.forEach(el => {
+      const o = offers.find(x => x.id === el.dataset.id);
+      const f = (FEAT[o.id] || "") + (o.reward ? " reward" : "");
+      const ok = [...on].every(k => f.split(" ").includes(k));
+      el.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    document.getElementById("fcount").textContent = on.size ? `${n} من ${tiles.length} بطاقة` : `${tiles.length} بطاقة`;
+    document.getElementById("fempty").hidden = n > 0;
+  }
+  document.querySelectorAll("#filt [data-f]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.f; on.has(k) ? on.delete(k) : on.add(k);
+    b.classList.toggle("on", on.has(k)); b.setAttribute("aria-pressed", on.has(k));
+    applyFilters();
+  }));
+  document.getElementById("sort").addEventListener("change", applyFilters);
+  document.getElementById("fclear").addEventListener("click", () => {
+    on.clear(); document.querySelectorAll("#filt [data-f]").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); }); applyFilters();
+  });
+  document.querySelectorAll("[data-count]").forEach(e => e.textContent = offers.length);
+  // browse by what you need: fanned card pictures, tap to filter
+  const NEED = [["free", "بطاقة مجانية", "بدون رسوم للحصول على البطاقة."], ["cashback", "استرداد نقدي", "استرجع جزءًا من إنفاقك اليومي."], ["apple", "Apple Pay", "ادفع بهاتف iPhone في المتاجر."], ["atm", "سحب من الصراف", "بطاقة فعلية للسحب النقدي."], ["self", "حفظ ذاتي", "عملاتك تبقى في محفظتك."], ["reward", "مكافأة التسجيل", "مكافأة عند التسجيل برابطي."]];
+  const used = {};
+  document.getElementById("browse").innerHTML = NEED.map(([k, h, p]) => {
+    const pick = offers.filter(o => ((FEAT[o.id] || "") + (o.reward ? " reward" : "")).split(" ").includes(k));
+    const imgs = pick.filter(o => o.img).sort((a, b) => (used[a.id] || 0) - (used[b.id] || 0)).slice(0, 3).map(o => { used[o.id] = (used[o.id] || 0) + 1; return `<img src="${esc(o.img)}" alt="" loading="lazy">`; }).join("");
+    return `<button type="button" class="bt" data-need="${k}"><div class="fan" aria-hidden="true">${imgs}</div><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="cnt">${pick.length} بطاقة ←</span></button>`;
+  }).join("");
+  document.querySelectorAll("#browse [data-need]").forEach(b => b.addEventListener("click", () => {
+    on.clear(); on.add(b.dataset.need);
+    document.querySelectorAll("#filt [data-f]").forEach(c => { const a = on.has(c.dataset.f); c.classList.toggle("on", a); c.setAttribute("aria-pressed", a); });
+    applyFilters();
+    document.getElementById("cards").scrollIntoView({ behavior: "smooth" });
+  }));
+  applyFilters();
 
   document.getElementById("soc").innerHTML = socials.map(s =>
     `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="Ebusiness4U" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
