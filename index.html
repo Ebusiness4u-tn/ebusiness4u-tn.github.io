@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -118,21 +118,21 @@
   const offers = [
     {id:"redotpay", reward:"5$", rwt:"مكافأة التسجيل: 5$", best:"بطاقة فعلية + صراف آلي", checked:"2026-12-09", name:"RedotPay", desc:"بطاقة Visa للكريبتو. استخدم أكوادي للحصول على خصم على بطاقتك.", img:"cards/redotpay.jpg", page:"redotpay/",
      codes:[{label:"خصم البطاقة الافتراضية", code:"KLAIDIS"},{label:"خصم البطاقة الفعلية", code:"KL4IDIS"}], link:"https://url.hk/i/en/x4617"},
-    {id:"plasma", best:"حفظ ذاتي", checked:"2026-12-09", name:"Plasma One", desc:"بطاقة Visa بالعملات المستقرة وحساب بالدولار، مع استرداد نقدي بعملة XPL.", img:"cards/plasma.jpg", page:"plasma/",
+    {id:"plasma", reward:"10$", rwt:"مكافأة التسجيل: أنفق 100$ واحصل على 10$", best:"حفظ ذاتي", checked:"2026-12-09", name:"Plasma One", desc:"بطاقة Visa بالعملات المستقرة وحساب بالدولار، مع استرداد نقدي بعملة XPL.", img:"cards/plasma.jpg", page:"plasma/",
      codes:[{label:"كود الدخول", code:"KLAIP1"}], link:"https://plasma.org/download/KLAIP1"},
-    {id:"wirex", best:"شحن عبر البنك", checked:"2026-12-09", name:"Wirex One", desc:"بطاقة Visa بدون اشتراك شهري، واسترداد نقدي بالدولار الأمريكي.", img:"cards/wirex.jpg", page:"wirex/",
+    {id:"wirex", reward:"60 يومًا", rwt:"مكافأة التسجيل: تجربة Premium مجانية لمدة 60 يومًا", best:"شحن عبر البنك", checked:"2026-12-09", name:"Wirex One", desc:"بطاقة Visa بدون اشتراك شهري، واسترداد نقدي بالدولار الأمريكي.", img:"cards/wirex.jpg", page:"wirex/",
      codes:[], link:"https://wirex.onelink.me/gi8H/referral?deep_link_sub1=referral_code:0xCCc0D9C0C46E056353892a70CcDAFE57d6D3B1E3"},
     {id:"okxmoney", best:"بدون رسوم صرف", checked:"2026-12-12", name:"OKX Money", desc:"تطبيق وبطاقة المال من OKX: بدون رسوم صرف، واسترداد حتى 10%.", img:"cards/okxmoney.jpg", page:"okxmoney/",
      codes:[{label:"كود الإحالة", code:"SLPMNSNQ"}], link:"https://money.okx.com/join/SLPMNSNQ"},
-    {id:"kast", best:"بدون سقف إنفاق", checked:"2026-12-09", name:"KAST", desc:"بطاقة Visa بالعملات المستقرة مع استرداد نقدي يصل إلى 3% بالدولار.", img:"cards/kast.jpg", page:"kast/",
+    {id:"kast", reward:"خصم 20%", rwt:"مكافأة التسجيل: خصم 20% على الاشتراك", best:"بدون سقف إنفاق", checked:"2026-12-09", name:"KAST", desc:"بطاقة Visa بالعملات المستقرة مع استرداد نقدي يصل إلى 3% بالدولار.", img:"cards/kast.jpg", page:"kast/",
      codes:[{label:"كود التسجيل", code:"KLAI"}], link:"https://app.kast.xyz/referral/KLAI"},
-    {id:"bitget", best:"استرداد 2–3%", checked:"2026-12-09", name:"Bitget Wallet Card", desc:"بطاقة كريبتو مع استرداد يصل إلى 3% بالبيتكوين أو الذهب أو الأسهم أو USDC.", img:"cards/bitget.jpg", page:"bitget/",
+    {id:"bitget", reward:"حتى 20$", rwt:"مكافأة التسجيل: حتى 20$", best:"استرداد 2–3%", checked:"2026-12-09", name:"Bitget Wallet Card", desc:"بطاقة كريبتو مع استرداد يصل إلى 3% بالبيتكوين أو الذهب أو الأسهم أو USDC.", img:"cards/bitget.jpg", page:"bitget/",
      codes:[{label:"كود الدعوة", code:"5USDCLAIM"}], link:"https://web3.bitget.com/share/1nWVEC?inviteCode=5USDCLAIM"},
     {id:"jupiter", best:"استرداد 2%", checked:"2026-12-09", name:"Jupiter Card", desc:"بطاقة Visa على شبكة سولانا داخل تطبيق Jupiter Mobile مع استرداد نقدي 2%.", img:"cards/jupiter.jpg", page:"jupiter/",
      codes:[], link:"https://jupiter.go.link/i04iZ"},
-    {id:"bybit", best:"ادفع من رصيد Bybit", checked:"2026-12-09", name:"Bybit Card", desc:"ادفع مباشرة من حسابك في Bybit بعملة USDT وUSDC وغيرها.", img:"cards/bybit.jpg", page:"bybit/",
+    {id:"bybit", reward:"10$", rwt:"مكافأة التسجيل: أنفق 100$ واحصل على 10$", best:"ادفع من رصيد Bybit", checked:"2026-12-09", name:"Bybit Card", desc:"ادفع مباشرة من حسابك في Bybit بعملة USDT وUSDC وغيرها.", img:"cards/bybit.jpg", page:"bybit/",
      codes:[{label:"كود الإحالة", code:"KLAIX"}], link:"https://partner.bybit.com/b/visacard"},
-    {id:"bybitmc", best:"نسخة Mastercard", checked:"2026-12-14", name:"Bybit Mastercard", desc:"نسخة Mastercard من بطاقة Bybit، لأستراليا والبرازيل والمكسيك والأرجنتين وجورجيا وكازاخستان.", img:"cards/bybit-mastercard.jpg", page:"bybit-mastercard/",
+    {id:"bybitmc", reward:"10$", rwt:"مكافأة التسجيل: أنفق 100$ واحصل على 10$", best:"نسخة Mastercard", checked:"2026-12-14", name:"Bybit Mastercard", desc:"نسخة Mastercard من بطاقة Bybit، لأستراليا والبرازيل والمكسيك والأرجنتين وجورجيا وكازاخستان.", img:"cards/bybit-mastercard.jpg", page:"bybit-mastercard/",
      codes:[{label:"كود الإحالة", code:"KLAIX"}], link:"https://partner.bybit.com/b/bybitcard777"},
     {id:"kolo", best:"استرداد بالبيتكوين", checked:"2026-12-11", name:"Kolo", desc:"بطاقة Visa افتراضية تُدفع من عملاتك الرقمية، مع استرداد نقدي بالبيتكوين.", img:"cards/kolo.jpg", page:"kolo/",
      codes:[], link:"https://get.kolo.xyz/p673419"},
