@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -30,6 +30,13 @@
 .soc a img{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);flex:none}
 .soc a span{direction:ltr}
 </style>
+<nav class="topnav" aria-label="القائمة">
+  <div class="wrap nv">
+    <a class="nbrand" href="./">Ebusiness4U <span>بطاقات الكريبتو</span></a>
+    <div class="nl"><a href="./#cards">البطاقات</a><a href="./#globe-sec">الكرة الأرضية</a><a href="./compare/">المقارنة</a></div>
+  </div>
+</nav>
+
 <header class="mast">
   <div class="wrap cover">
     <div>
@@ -83,7 +90,7 @@
 </header>
 
 <main class="wrap">
-  <section class="sec">
+  <section class="sec" id="globe-sec">
     <h2>هل البطاقة متاحة في بلدك؟</h2>
     <div class="ck" id="checker"></div>
     <div class="morebar"><a class="btn p" href="compare/">قارن كل البطاقات في جدول واحد</a></div>
@@ -98,7 +105,7 @@
     </ul>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="cards">
     <h2>بطاقات الكريبتو والبنوك الرقمية</h2>
     <ul class="grid" id="grid"></ul>
     <p class="src">تاريخ "تم التحقق" هو آخر مرة راجعتُ فيها رسوم البطاقة وحدودها ودولها من المصادر الرسمية.</p>
